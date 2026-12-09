@@ -11,6 +11,8 @@ FivePin Inc. designed and built Agent Lanes in November 2026 for a team of nine 
 
 Claude Code doesn't have a built-in answer to this yet, and people have asked for one: feature request [#76727](https://github.com/anthropics/claude-code/issues/76727) asks for a way for independently launched sessions to see each other. Agent Lanes is how we solved it, and the team has used it every day since.
 
+We wrote up the whole story, with results, on the fivePin blog: [Agent Lanes: how we got our Claude Code sessions to stop stepping on each other](https://www.fivepin.io/blog/agent-lanes/).
+
 ## What it gives a team
 
 Each session posts a one-line status when it picks up a task: the repo, the branch, and the files it plans to touch. A new session sees those lines for its repo before it starts, so it knows to ask before editing something another session has claimed.
@@ -219,6 +221,10 @@ Yes. `lanes.py` is a plain Python command line tool, so any agent that can run a
 ### Is there anything to maintain?
 
 Very little. Lane files are plain Markdown and grow over time, so archive old notes and messages with an ordinary commit now and then. Keep developers' clocks on network time, since messages are matched by the time in their headers. Channels use a repo's short name, so `#web-app` reaches everyone working in any repo called `web-app`.
+
+## Support Agent Lanes
+
+If Agent Lanes saves your team time, you can support its development through [PayPal](https://paypal.me/fivepin) or the Sponsor button at the top of this page. Support goes to FivePin Inc., which builds and maintains the project.
 
 ## Contributing and security
 
