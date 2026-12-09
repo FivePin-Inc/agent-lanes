@@ -1,0 +1,54 @@
+# Example only: GitHub does not run workflows from examples/. To automate the sync, copy this
+# file to .github/workflows/ in your lanes repo and set up the GitHub App described in README.md
+# ("Automating the sync and the dream").
+name: Sync rules to repos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rules/**"
+      - "skills/**"
+      - "hooks/**"
+      - "settings/**"
+      - "sync/**"
+      - "scripts/sync.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    # Secrets live in the "automation" environment, which only the main branch can use.
+    environment: automation
+    steps:
+      - uses: actions/checkout@v4
+
+      # A GitHub App installed on the target repos with Contents and Pull requests read/write.
+      # The workflow's own token only reaches this repo.
+      - id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ vars.SYNC_APP_ID }}
+          private-key: ${{ secrets.SYNC_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      # The sync commits in each target repo as whoever runs it; here, the Actions bot.
+      - name: Set the commit identity
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Copy rules into each repo and open or update its PR
+        run: python3 scripts/sync.py
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          SOURCE_SHA: ${{ github.sha }}

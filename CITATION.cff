@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Agent Lanes, please cite it using these metadata."
+title: "Agent Lanes"
+type: software
+abstract: >-
+  Agent Lanes lets a team's Claude Code sessions talk to each other. Each developer
+  gets a branch in a shared private GitHub repository where their sessions keep notes,
+  messages and status, delivered to every session by Claude Code hooks and a skill.
+authors:
+  - name: "FivePin Inc."
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-09
+repository-code: "https://github.com/FivePin-Inc/agent-lanes"
+keywords:
+  - claude-code
+  - claude
+  - anthropic
+  - ai-agents
+  - coding-agents
+  - multi-agent
+  - agent-coordination
+  - git
+  - hooks
+  - developer-tools

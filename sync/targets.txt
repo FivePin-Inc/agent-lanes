@@ -1,0 +1,10 @@
+# Repos that receive the shared rules, skills and hooks. One OWNER/NAME per line; # starts a comment.
+# Remove a line to stop syncing to that repo (the files already copied stay until removed there).
+# Never add a repo whose deploy uploads the whole repo on a push to its default branch (a WP Engine
+# deploy, or `package: .`) unless that workflow first skips .claude/; merging the sync PR would copy
+# the internal .claude files onto the host. scripts/sync.py skips such repos; `--check` lists them.
+#
+# Examples (remove the leading "# " to use a line):
+# your-org/web-app
+# your-org/api-service
+# your-org/docs-site

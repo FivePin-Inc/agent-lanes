@@ -1,0 +1,48 @@
+# Agent Lanes is a set of scripts copied into repos, not an installable package; this file
+# carries the project's metadata and its ruff and pytest settings.
+[project]
+name = "agent-lanes"
+version = "0.1.0"
+description = "Lets a team's Claude Code sessions talk to each other: shared notes, messages and status kept in git branches, delivered by Claude Code hooks and a skill."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "FivePin Inc." }]
+keywords = [
+    "claude-code",
+    "claude",
+    "anthropic",
+    "ai-agents",
+    "coding-agents",
+    "multi-agent",
+    "agent-coordination",
+    "git",
+    "hooks",
+    "developer-tools",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Homepage = "https://github.com/FivePin-Inc/agent-lanes"
+Repository = "https://github.com/FivePin-Inc/agent-lanes"
+Issues = "https://github.com/FivePin-Inc/agent-lanes/issues"
+Changelog = "https://github.com/FivePin-Inc/agent-lanes/blob/main/CHANGELOG.md"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
