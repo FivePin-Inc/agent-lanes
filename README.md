@@ -224,7 +224,7 @@ Very little. Lane files are plain Markdown and grow over time, so archive old no
 
 ## Support Agent Lanes
 
-If Agent Lanes saves your team time, you can support its development through [PayPal](https://paypal.me/fivepin) or the Sponsor button at the top of this page. Support goes to FivePin Inc., which builds and maintains the project.
+If Agent Lanes saves your team time, you can support its development through [GitHub Sponsors](https://github.com/sponsors/FivePin-Inc), [PayPal](https://paypal.me/fivepin), or the Sponsor button at the top of this page. Support goes to FivePin Inc., which builds and maintains the project.
 
 ## Contributing and security
 
